@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposed Targeting Area | North Georgia and Chattanooga | RoofCoat Leads</title>
+<meta name="description" content="Proposed ad targeting area for the commercial roof coating campaign: metro Atlanta, north Georgia, Chattanooga and Cleveland TN.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--ink:#17211c;--muted:#5d6a63;--line:#e2e0d8;--bg:#f7f6f2;--panel:#fff;
+--in:#2f7d57;--in-f:#4fa57a;--edge:#c9871f;--edge-f:#e9b04c;--named:#b5402f;--named-f:#d96a58;--out-f:#b9bdb8;}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100vh}
+#map{height:100%;min-height:420px;background:#e9ece8}
+aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:26px 26px 30px}
+.eyebrow{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--in);font-weight:700;margin:0 0 8px}
+h1{font-size:23px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 18px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 10px 9px}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:11.5px;color:var(--muted)}
+h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px;font-weight:700}
+ul.rules{margin:0;padding:0;list-style:none}
+ul.rules li{padding:7px 0 7px 22px;border-bottom:1px solid var(--line);position:relative;font-size:14px}
+ul.rules li:last-child{border-bottom:0}
+ul.rules li::before{content:"";position:absolute;left:2px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--in-f)}
+ul.rules li.no::before{background:var(--named-f)}
+.key{display:flex;align-items:center;gap:9px;font-size:13.5px;margin:6px 0}
+.sw{width:15px;height:15px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.18)}
+.group{margin-top:6px}
+.group summary{cursor:pointer;font-weight:600;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.group summary::-webkit-details-marker{display:none}
+.group summary i{font-style:normal;color:var(--muted);font-weight:500;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding:10px 0 6px}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#fbfaf7;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 8px}
+button.copy{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;margin-top:8px}
+button.copy:hover{background:#2b3a32}
+.foot{font-size:12px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+.leaflet-container{font:inherit}
+.base-tiles{filter:grayscale(1) brightness(1.06) contrast(.85)}
+.ctip{font-size:13px;line-height:1.35}
+.ctip b{font-size:14px}
+.ctip .st{font-weight:600}
+.city-label{background:rgba(255,255,255,.92);border:0;box-shadow:0 1px 3px rgba(0,0,0,.25);font-weight:600;font-size:12px;padding:1px 6px;border-radius:5px;color:var(--ink)}
+.city-label::before{display:none}
+.city-label.x{color:var(--named)}
+@media (max-width:900px){.app{grid-template-columns:1fr;height:auto}#map{height:62vh}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="map" role="application" aria-label="Map of the proposed targeting area by county"></div>
+  <aside>
+    <p class="eyebrow">Draft for review before launch</p>
+    <h1>Proposed targeting area</h1>
+    <p class="lede">Commercial roof coating campaign. Metro Atlanta, north Georgia, plus Chattanooga and Cleveland, Tennessee.</p>
+
+    <div class="stats">
+      <div class="stat"><b id="nIn">0</b><span>counties included</span></div>
+      <div class="stat"><b id="nEdge">0</b><span>on the line</span></div>
+      <div class="stat"><b id="nNamed">0</b><span>excluded by name</span></div>
+    </div>
+
+    <h2>How the area was drawn</h2>
+    <ul class="rules">
+      <li>Within roughly 2.5 hours' drive of Canton, GA</li>
+      <li>Metro Atlanta and the northern half of Georgia, west to the Alabama line and north to the Tennessee line</li>
+      <li>Chattanooga and Cleveland, TN added (Hamilton and Bradley counties)</li>
+      <li class="no">Nothing about an hour or more south of Atlanta</li>
+      <li class="no">Albany, Columbus, Brunswick, Savannah and Augusta excluded</li>
+    </ul>
+
+    <h2>Map key</h2>
+    <div class="key"><span class="sw" style="background:var(--in-f)"></span>Included</div>
+    <div class="key"><span class="sw" style="background:var(--edge-f)"></span>On the line, needs a yes or no</div>
+    <div class="key"><span class="sw" style="background:var(--named-f)"></span>Excluded by name</div>
+    <div class="key"><span class="sw" style="background:var(--out-f)"></span>Outside the area</div>
+    <div class="key"><span class="sw" style="background:none;border:2px dashed #555;border-radius:50%"></span>About 2.5 hours from Canton</div>
+
+    <h2>Counties</h2>
+    <p class="hint">Click a county name to find it on the map.</p>
+    <details class="group" open><summary>Included <i id="cIn"></i></summary><div class="chips" id="lIn"></div></details>
+    <details class="group" open><summary>On the line <i id="cEdge"></i></summary>
+      <p class="hint" style="margin-top:10px">These sit right at the 2.5 hour mark or the one hour south of Atlanta mark. Let us know which ones you want in.</p>
+      <div class="chips" id="lEdge"></div></details>
+    <details class="group"><summary>Excluded by name <i id="cNamed"></i></summary><div class="chips" id="lNamed"></div></details>
+    <button class="copy" id="copyBtn" type="button">Copy included county list</button>
+
+    <p class="foot">Drive times are estimated from straight-line distance: about 115 miles from Canton for 2.5 hours, and about 45 miles south of Atlanta for one hour. Actual drive times vary by road. County boundaries: US Census Bureau.</p>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="counties.js"></script>
+<script>
+const CANTON = [34.2365, -84.4910];
+const COLORS = {in:['#2f7d57','#4fa57a'], edge:['#b5771a','#e9b04c'], named:['#b5402f','#d96a58'], out:['#9aa09a','#b9bdb8']};
+const LABEL = {in:'Included', edge:'On the line, needs a yes or no', named:'Excluded by name', out:'Outside the area'};
+
+const map = L.map('map', {zoomSnap:.25, minZoom:6, maxZoom:12, scrollWheelZoom:true});
+map.setView(CANTON, 7);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom:19, className:'base-tiles',
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+function style(f){
+  const s=f.properties.s, c=COLORS[s];
+  return {color:s==='out'?'#fff':c[0], weight:s==='out'?0.6:1, fillColor:c[1], fillOpacity:s==='out'?0.28:0.62};
+}
+function tip(p){
+  const full = p.name+' County, '+p.st;
+  let extra = p.s==='named' ? ' ('+p.city+')' : '';
+  return '<div class="ctip"><b>'+full+'</b><br><span class="st" style="color:'+COLORS[p.s][0]+'">'+LABEL[p.s]+extra+'</span><br>About '+p.d+' miles from Canton</div>';
+}
+const byName = {};
+const countyLayer = L.geoJSON(COUNTIES, {
+  style,
+  onEachFeature(f, layer){
+    byName[f.properties.name+'|'+f.properties.st] = layer;
+    layer.bindTooltip(tip(f.properties), {sticky:true, direction:'top', opacity:1});
+    layer.on('mouseover', ()=>{layer.setStyle({weight:2.5, color:'#17211c', fillOpacity:.8}); layer.bringToFront();});
+    layer.on('mouseout', ()=>countyLayer.resetStyle(layer));
+  }
+}).addTo(map);
+
+const radius = L.circle(CANTON, {radius:115*1609.34, color:'#444', weight:1.6, dashArray:'6 6', fill:false, interactive:false}).addTo(map);
+
+const cities = L.layerGroup().addTo(map);
+function city(name, lat, lon, ok, dir){
+  L.circleMarker([lat,lon], {radius: name.startsWith('Canton')?8:6, color:'#fff', weight:2, fillColor: ok?'#1f5c3f':'#b5402f', fillOpacity:1})
+    .bindTooltip((ok?'':'✕ ')+name, {permanent:true, direction:dir||'right', offset:dir==='left'?[-8,0]:[8,0], className:'city-label'+(ok?'':' x')})
+    .addTo(cities);
+}
+city('Canton (center)',34.2365,-84.4910,true);
+city('Atlanta',33.7490,-84.3880,true);
+city('Chattanooga',35.0456,-85.3097,true,'left');
+city('Cleveland, TN',35.1595,-84.8766,true);
+city('Albany',31.5785,-84.1557,false);
+city('Columbus',32.4610,-84.9877,false);
+city('Brunswick',31.1510,-81.4915,false,'left');
+city('Savannah',32.0809,-81.0912,false,'left');
+city('Augusta',33.4735,-82.0105,false);
+
+L.control.layers(null, {'County shading':countyLayer, 'About 2.5 hours from Canton':radius, 'Cities':cities}, {collapsed:window.innerWidth<900, position:'topright'}).addTo(map);
+L.control.scale({imperial:true, metric:false}).addTo(map);
+
+const focus = L.featureGroup(countyLayer.getLayers().filter(l=>l.feature.properties.s!=='out'&&l.feature.properties.s!=='named'));
+const home = focus.getBounds().pad(0.12);
+map.fitBounds(home);
+
+// sidebar lists
+const groups = {in:[], edge:[], named:[]};
+COUNTIES.features.forEach(f=>{ if(groups[f.properties.s]) groups[f.properties.s].push(f.properties); });
+const ids = {in:['lIn','cIn','nIn'], edge:['lEdge','cEdge','nEdge'], named:['lNamed','cNamed','nNamed']};
+for(const k in groups){
+  const list = groups[k].sort((a,b)=>a.name.localeCompare(b.name));
+  document.getElementById(ids[k][1]).textContent = list.length;
+  document.getElementById(ids[k][2]).textContent = list.length;
+  const box = document.getElementById(ids[k][0]);
+  list.forEach(p=>{
+    const b = document.createElement('span');
+    b.className='chip'; b.tabIndex=0; b.setAttribute('role','button');
+    b.textContent = p.name + (p.st==='TN'?', TN':'') + (p.city?' ('+p.city+')':'');
+    const go = ()=>{ const l=byName[p.name+'|'+p.st]; map.flyToBounds(l.getBounds().pad(1.2),{duration:.6}); l.openTooltip(l.getBounds().getCenter()); };
+    b.addEventListener('click',go);
+    b.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} });
+    box.appendChild(b);
+  });
+}
+document.getElementById('copyBtn').addEventListener('click', function(){
+  const text = groups.in.map(p=>p.name+' County, '+p.st).join('\n');
+  const done = ()=>{ this.textContent='Copied'; setTimeout(()=>this.textContent='Copy included county list',1600); };
+  if(navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch(()=>{});
+});
+</script>
+</body>
+</html>
